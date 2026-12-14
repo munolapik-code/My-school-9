@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MY SCHOOL" />
+  <meta name="theme-color" content="#050507" />
+  <title>MY SCHOOL 3.0 — 5Б</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="glass-header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="neon-dot"></span>
+          <h1>MY SCHOOL <span class="version-badge">3.0</span></h1>
+        </div>
+        <div class="class-badge">5Б КЛАС</div>
+      </div>
+      <div class="datetime-bar">
+        <span id="current-date">Завантаження...</span>
+        <span id="current-time" class="live-clock">00:00:00</span>
+      </div>
+    </header>
+
+    <!-- Main Smart Status Card -->
+    <main class="main-content">
+      <section class="status-card glass-card neon-border" id="status-card">
+        <div class="status-header">
+          <span class="status-pill" id="status-pill">СТАТУС</span>
+          <span class="lesson-number-badge" id="lesson-badge">—</span>
+        </div>
+
+        <h2 class="current-subject" id="current-subject">Визначення розкладу...</h2>
+        <p class="current-room" id="current-room"></p>
+
+        <div class="timer-block">
+          <div class="timer-label" id="timer-label">Залишилось часу</div>
+          <div class="timer-value" id="timer-value">00:00</div>
+        </div>
+
+        <div class="progress-wrapper" id="progress-wrapper">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-times">
+            <span id="start-time">--:--</span>
+            <span id="progress-percent">0%</span>
+            <span id="end-time">--:--</span>
+          </div>
+        </div>
+
+        <div class="next-lesson-box" id="next-lesson-box">
+          <span class="next-label">Далі:</span>
+          <span class="next-value" id="next-lesson-text">—</span>
+        </div>
+      </section>
+
+      <!-- Tab 1: Дзвінки -->
+      <section class="tab-view active" id="tab-bells">
+        <div class="section-title-row">
+          <h3>Розклад дзвінків</h3>
+          <span class="subtitle">5–6 класи</span>
+        </div>
+        <div class="list-container" id="bells-list"></div>
+      </section>
+
+      <!-- Tab 2: Розклад уроків -->
+      <section class="tab-view" id="tab-schedule">
+        <div class="section-title-row">
+          <h3>Розклад уроків 5Б</h3>
+          <span class="subtitle" id="selected-day-label">Понеділок</span>
+        </div>
+
+        <div class="days-selector" id="days-selector">
+          <button class="day-btn" data-day="1">Пн</button>
+          <button class="day-btn" data-day="2">Вт</button>
+          <button class="day-btn" data-day="3">Ср</button>
+          <button class="day-btn" data-day="4">Чт</button>
+          <button class="day-btn" data-day="5">Пт</button>
+        </div>
+
+        <div class="list-container" id="lessons-list"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Glass Navigation -->
+    <nav class="bottom-nav glass-nav">
+      <button class="nav-btn active" data-target="tab-bells" id="nav-bells">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span>Дзвінки</span>
+      </button>
+      <button class="nav-btn" data-target="tab-schedule" id="nav-schedule">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Розклад уроків</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
